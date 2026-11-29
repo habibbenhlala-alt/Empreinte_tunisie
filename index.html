@@ -174,4 +174,131 @@ function exportAnswers(){
 function resetAnswers(){if(confirm(lang==="ar"?"هل تريد مسح جميع الإجابات المحفوظة على هذا الجهاز؟":"Effacer toutes les réponses enregistrées sur cet appareil ?")){answers={};save();render();hideResults()}}
 render();
 </script>
+ <style>
+:root{--bg:#f4f5ef;--paper:#fff;--ink:#172b24;--muted:#69766f;--line:#dce3dc;--accent:#176447;--soft:#eaf2ec;--gold:#c6a45a}
+body{background:var(--bg);color:var(--ink);transition:background .25s,color .25s}
+body.dark{--bg:#101a16;--paper:#192720;--ink:#edf4ee;--muted:#a9b8ae;--line:#34483d;--accent:#83c5a1;--soft:#24382d;--gold:#d9bb73}
+body.dark header{background:#13251d}
+body.dark .panel,body.dark .question,body.dark .axis,body.dark .result{background:var(--paper);border-color:var(--line);box-shadow:none}
+body.dark .opt{background:#1d2d25;border-color:var(--line);color:var(--ink)}
+body.dark .opt:has(input:checked){background:#294435;border-color:var(--accent)}
+body.dark .notice{background:#3a3321;color:#f0dfad;border-color:#65552e}
+#questionnaire{display:none!important}
+#stepper{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,32px);margin:18px 0;min-height:340px;box-shadow:0 12px 35px #13251d0c}
+.step-meta{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--muted);font-size:13px}
+.step-kicker{color:var(--accent);font-weight:800;letter-spacing:.04em}
+.step-question{font-size:clamp(21px,4vw,30px);line-height:1.55;margin:26px 0 7px;font-weight:800}
+.step-fr{direction:ltr;text-align:left;color:var(--muted);font-size:15px;line-height:1.6}
+.step-options{display:grid;gap:10px;margin:25px 0}
+.step-option{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:14px 15px;cursor:pointer;background:var(--paper);transition:.18s}
+.step-option:hover{border-color:var(--accent);transform:translateY(-1px)}
+.step-option.selected{background:var(--soft);border:2px solid var(--accent);padding:13px 14px}
+.step-option input{accent-color:var(--accent);width:18px;height:18px;margin:4px 0 0;flex:0 0 auto}
+.step-nav{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:22px}
+.step-nav button{min-width:112px}
+.step-nav .quiet{background:var(--soft);color:var(--accent);border:1px solid var(--line)}
+.step-dots{height:5px;background:var(--line);border-radius:9px;overflow:hidden;margin:14px 0}
+.step-dots span{display:block;height:100%;background:var(--accent);transition:width .25s}
+#themeToggle{position:fixed;z-index:5;bottom:18px;left:16px;border-radius:50%;width:48px;height:48px;padding:0;box-shadow:0 5px 20px #0002;font-size:19px}
+#stepResult{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;margin:16px 0}
+.axis-result{padding:12px 0;border-bottom:1px solid var(--line)}
+.axis-result:last-child{border:0}
+.axis-track{height:7px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:7px}
+.axis-track span{display:block;height:100%;background:var(--accent)}
+@media(min-width:700px){#stepper{padding:38px 44px}.step-options{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{#stepper,#themeToggle{display:none!important}#questionnaire{display:block!important}}
+</style>
+<button id="themeToggle" type="button" aria-label="تبديل الوضع الليلي">☾</button>
+<section id="stepper" aria-live="polite">
+ <div class="step-meta"><span class="step-kicker" id="stepAxis"></span><span id="stepCount"></span></div>
+ <div class="step-dots"><span id="stepBar"></span></div>
+ <div class="step-question" id="stepQuestion"></div>
+ <div class="step-fr" id="stepFrench"></div>
+ <div class="step-options" id="stepOptions"></div>
+ <div class="step-nav">
+  <button class="quiet" id="stepPrev" type="button">السابق</button>
+  <button id="stepNext" type="button">التالي</button>
+ </div>
+</section>
+<section id="stepResult" hidden>
+ <h2 id="stepResultTitle">ملخص إجاباتك</h2>
+ <p id="stepResultIntro"></p>
+ <div id="stepResultAxes"></div>
+ <p class="notice" id="stepResultNote">هذا الاستبيان يجمع مؤشرات سلوكية وتوعوية. لا تتوفر حالياً معاملات موثقة تسمح بتحويل هذه الإجابات إلى هكتارات عالمية أو إلى نتيجة مطابقة للحاسبة الكندية؛ لذلك لا نعرض رقماً مضللاً.</p>
+ <div class="actions"><button id="stepBack" type="button">مراجعة الإجابات</button><button class="secondary" id="stepPrint" type="button">طباعة / PDF</button><button class="secondary" id="stepExport" type="button">تنزيل الإجابات</button></div>
+</section>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id);
+ const flat=[];
+ axes.forEach((a,ai)=>a.qs.forEach((q,qi)=>flat.push({a,ai,qi,q,key:ai+"-"+qi})));
+ let pos=flat.findIndex(x=>answers[x.key]===undefined);
+ if(pos<0)pos=0;
+ const total=flat.length;
+ const dark=localStorage.getItem("empreinte_theme")==="dark";
+ document.body.classList.toggle("dark",dark);
+ $("themeToggle").textContent=dark?"☀":"☾";
+ $("themeToggle").onclick=()=>{
+  document.body.classList.toggle("dark");
+  const v=document.body.classList.contains("dark");
+  localStorage.setItem("empreinte_theme",v?"dark":"light");
+  $("themeToggle").textContent=v?"☀":"☾";
+ };
+ const txt=(ar,fr)=>lang==="ar"?ar:fr;
+ function draw(){
+  const x=flat[pos],q=x.q,done=Object.keys(answers).length;
+  $("stepAxis").textContent=lang==="ar"?x.a.ar:x.a.fr;
+  $("stepCount").textContent=txt(`السؤال ${pos+1} من ${total}`,`Question ${pos+1} sur ${total}`);
+  $("stepBar").style.width=((pos+1)/total*100)+"%";
+  $("stepQuestion").textContent=txt(q[0],q[1]);
+  $("stepFrench").textContent=txt(q[1],q[0]);
+  $("stepOptions").innerHTML="";
+  const labels=lang==="ar"?q[2]:q[3],other=lang==="ar"?q[3]:q[2];
+  labels.forEach((label,i)=>{
+   const lab=document.createElement("label");
+   lab.className="step-option"+(String(answers[x.key])===String(i)?" selected":"");
+   const radio=document.createElement("input");
+   radio.type="radio";radio.name="currentAnswer";radio.checked=String(answers[x.key])===String(i);
+   radio.onchange=()=>{answers[x.key]=i;localStorage.setItem("empreinte_tunisie_answers",JSON.stringify(answers));draw()};
+   const span=document.createElement("span");span.textContent=label;
+   const sub=document.createElement("small");sub.className="fr";sub.textContent=other[i]||"";
+   span.append(sub);lab.append(radio,span);$("stepOptions").append(lab);
+  });
+  $("stepPrev").disabled=pos===0;
+  $("stepPrev").textContent=txt("السابق","Précédent");
+  $("stepNext").textContent=pos===total-1?txt("عرض النتيجة","Voir le bilan"):txt("التالي","Suivant");
+  $("stepNext").disabled=answers[x.key]===undefined;
+  $("stepNext").onclick=()=>{
+   if(answers[x.key]===undefined)return;
+   if(pos<total-1){pos++;draw();window.scrollTo({top:$("stepper").offsetTop-12,behavior:"smooth"})}
+   else showResult();
+  };
+  $("stepPrev").onclick=()=>{if(pos>0){pos--;draw()}};
+  $("stepper").hidden=false;$("stepResult").hidden=true;
+ }
+ function showResult(){
+  const done=Object.keys(answers).length;
+  $("stepResultIntro").textContent=txt(`أكملت ${done} من ${total} سؤالاً. فيما يلي توزيع الإجابات حسب المحاور الستة.`,`Vous avez répondu à ${done} questions sur ${total}. Voici la répartition par domaine.`);
+  $("stepResultAxes").innerHTML="";
+  axes.forEach((a,ai)=>{
+   const count=a.qs.filter((q,qi)=>answers[ai+"-"+qi]!==undefined).length;
+   const div=document.createElement("div");div.className="axis-result";
+   const label=document.createElement("strong");label.textContent=(lang==="ar"?a.ar:a.fr)+" — "+count+"/"+a.qs.length;
+   const track=document.createElement("div");track.className="axis-track";
+   const fill=document.createElement("span");fill.style.width=(count/a.qs.length*100)+"%";track.append(fill);
+   div.append(label,track);$("stepResultAxes").append(div);
+  });
+  $("stepper").hidden=true;$("stepResult").hidden=false;
+  $("stepResultTitle").textContent=txt("ملخص مشاركتك البيئية","Votre bilan de participation");
+  $("stepResultNote").textContent=txt("هذا الاستبيان يجمع مؤشرات سلوكية وتوعوية. لا تتوفر حالياً معاملات موثقة تسمح بتحويل هذه الإجابات إلى هكتارات عالمية أو إلى نتيجة مطابقة للحاسبة الكندية؛ لذلك لا نعرض رقماً مضللاً.","Ce questionnaire recueille des indicateurs de comportement et de sensibilisation. En l’absence de coefficients documentés, ces réponses ne peuvent pas être converties en hectares globaux ni en un score identique au calculateur canadien.");
+  window.scrollTo({top:$("stepResult").offsetTop-12,behavior:"smooth"});
+ }
+ $("stepBack").onclick=()=>{pos=flat.findIndex(x=>answers[x.key]===undefined);if(pos<0)pos=total-1;draw()};
+ $("stepPrint").onclick=()=>window.print();
+ $("stepExport").onclick=()=>exportAnswers();
+ $("lang").addEventListener("click",()=>setTimeout(draw,0));
+ draw();
+})();
+</script>
 </body></html>
