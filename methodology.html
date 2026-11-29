@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b5d45">
+<title>المنهجية العلمية والمصادر | Méthodologie et sources — بصمة تونس</title>
+<style>
+:root{--green:#0b5d45;--green2:#14855f;--mint:#e8f5ee;--gold:#c6a45a;--ink:#172b24;--muted:#69766f;--line:#dce3dc;--paper:#fff;--bg:#f4f5ef;--accent:#176447;--soft:#eaf2ec}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.8;transition:background .25s,color .25s}
+header{background:linear-gradient(135deg,#073f31,#12805b);color:#fff;padding:24px 16px 30px;text-align:center;position:relative}
+header .leaf{font-size:32px}header h1{margin:4px 0;font-size:clamp(23px,5.5vw,34px)}header p{margin:3px auto;max-width:680px;color:#e1f3e9}
+.wrap{max-width:900px;margin:18px auto;padding:0 13px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:18px;margin:14px 0;box-shadow:0 5px 18px #1232}
+h2{margin:0 0 8px;color:var(--green);font-size:21px}
+h3{margin:16px 0 4px;color:var(--accent);font-size:17px}
+p{margin:6px 0}
+.btn,button{border:0;border-radius:12px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer;background:var(--green);color:#fff;text-decoration:none;display:inline-block;line-height:1.7}
+.btn.secondary,button.secondary{background:#e9f3ed;color:var(--green);border:1px solid #c9dfd2}
+.actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+#lang{position:absolute;left:13px;top:13px;background:#ffffff22;border:1px solid #ffffff66}
+html[dir="ltr"] #lang{left:auto;right:13px}
+html[lang="ar"] [data-l="fr"],html[lang="fr"] [data-l="ar"]{display:none}
+.notice{background:#fff8e8;border:1px solid #ead7a6;color:#684e14;border-radius:12px;padding:12px;font-size:14px;margin:10px 0}
+.notice.info{background:#eef6f1;border-color:#c9dfd2;color:#1d4a39}
+.defs{display:grid;gap:10px;margin-top:10px}
+.def{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--soft)}
+.def strong{color:var(--accent)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center;background:var(--soft)}
+.kpi b{display:block;font-size:clamp(22px,6vw,32px);color:var(--accent);line-height:1.2}
+.kpi span{font-size:12.5px;color:var(--muted)}
+.bars{margin:10px 0}
+.brow{margin:10px 0}
+.brow .lbl{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.track{height:11px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:4px}
+.track i{display:block;height:100%;background:var(--accent)}
+.track i.gold{background:var(--gold)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}
+th{background:var(--soft);color:var(--accent)}
+ul{margin:6px 0;padding-inline-start:22px}
+li{margin:4px 0}
+.src{list-style:none;padding:0;margin:8px 0}
+.src li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:9px 0;background:var(--soft)}
+.src a{color:var(--accent);font-weight:700;word-break:break-all;direction:ltr;unicode-bidi:plaintext;display:inline-block}
+.src .d{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:25px 10px 80px}
+#themeToggle{position:fixed;z-index:5;bottom:18px;left:16px;border-radius:50%;width:48px;height:48px;padding:0;box-shadow:0 5px 20px #0002;font-size:19px}
+body.dark{--bg:#101a16;--paper:#192720;--ink:#edf4ee;--muted:#a9b8ae;--line:#34483d;--accent:#83c5a1;--soft:#24382d;--gold:#d9bb73}
+body.dark header{background:#13251d}
+body.dark .card{box-shadow:none}
+body.dark h2{color:var(--accent)}
+body.dark .notice{background:#3a3321;color:#f0dfad;border-color:#65552e}
+body.dark .notice.info{background:#1f3329;color:#cfe8da}
+body.dark .btn.secondary,body.dark button.secondary{background:var(--soft);color:var(--accent);border-color:var(--line)}
+@media(max-width:480px){.kpis{grid-template-columns:1fr}}
+@media(min-width:700px){.wrap{padding:0 20px}.defs{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{body{background:#fff}header{background:#fff;color:#123}header p{color:#345}.actions,#lang,#themeToggle{display:none!important}.card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+<button id="lang" type="button">FR</button>
+<div class="leaf">🌿 🇹🇳</div>
+<h1 data-l="ar">المنهجية العلمية والمصادر</h1>
+<h1 data-l="fr" dir="ltr">Méthodologie scientifique et sources</h1>
+<p data-l="ar">بصمة تونس — ما نقيسه، وما لا نقيسه، ومن أين تأتي الأرقام.</p>
+<p data-l="fr" dir="ltr">Empreinte Tunisie — ce que nous mesurons, ce que nous ne mesurons pas, et d’où viennent les chiffres.</p>
+</header>
+<main class="wrap">
+<div class="actions"><a class="btn secondary" href="index.html"><span data-l="ar">← العودة إلى الاستبيان</span><span data-l="fr">← Retour au questionnaire</span></a><button class="secondary" type="button" onclick="window.print()"><span data-l="ar">طباعة / PDF</span><span data-l="fr">Imprimer / PDF</span></button></div>
+
+<section class="card">
+<h2 data-l="ar">١. هدف هذه الصفحة</h2><h2 data-l="fr">1. Objet de cette page</h2>
+<p data-l="ar">«بصمة تونس» أداة توعوية تجريبية. تفصل هذه الصفحة بوضوح بين شيئين مختلفين: (أ) البيانات العلمية المنشورة عن البصمة البيئية لتونس على المستوى الوطني، و(ب) مؤشر السلوك البيئي التجريبي الناتج عن إجابات الاستبيان. لا يوجد أي تحويل بين الاثنين.</p>
+<p data-l="fr">« Empreinte Tunisie » est un outil pilote de sensibilisation. Cette page sépare clairement deux choses différentes : (a) les données scientifiques publiées sur l’empreinte écologique de la Tunisie à l’échelle nationale, et (b) l’indice pilote de comportement issu des réponses au questionnaire. Aucune conversion n’est faite entre les deux.</p>
+</section>
+
+<section class="card">
+<h2 data-l="ar">٢. شرح مبسّط للمفاهيم</h2><h2 data-l="fr">2. Les notions en termes simples</h2>
+<div class="defs">
+<div class="def"><strong data-l="ar">البصمة البيئية (Ecological Footprint)</strong><strong data-l="fr">Empreinte écologique</strong>
+<p data-l="ar">مساحة الأراضي والمياه المنتجة بيولوجياً اللازمة لتوفير ما يستهلكه الناس (غذاء، ألياف، خشب، أرض للبناء) ولامتصاص انبعاثات ثاني أكسيد الكربون الناتجة عن الوقود الأحفوري. تُحسب استهلاكياً: الإنتاج + الواردات − الصادرات.</p>
+<p data-l="fr">Surface de terres et d’eaux biologiquement productives nécessaire pour fournir ce que les gens consomment (nourriture, fibres, bois, espace bâti) et absorber les émissions de CO₂ issues des énergies fossiles. Elle est calculée sur la consommation : production + importations − exportations.</p></div>
+<div class="def"><strong data-l="ar">القدرة البيولوجية (Biocapacity)</strong><strong data-l="fr">Biocapacité</strong>
+<p data-l="ar">ما تستطيع أراضي البلد ومياهه إنتاجه من موارد متجددة وامتصاصه من نفايات في السنة، بالتقنيات والإدارة الحالية. هي «العرض» الطبيعي، بينما البصمة هي «الطلب».</p>
+<p data-l="fr">Ce que les terres et eaux d’un pays peuvent produire en ressources renouvelables et absorber en déchets chaque année, avec les techniques et la gestion actuelles. C’est l’« offre » de la nature, alors que l’empreinte est la « demande ».</p></div>
+<div class="def"><strong data-l="ar">العجز البيئي (Ecological deficit)</strong><strong data-l="fr">Déficit écologique</strong>
+<p data-l="ar">العجز = البصمة − القدرة البيولوجية، عندما تكون البصمة أكبر. إذا كانت القدرة البيولوجية أكبر فهناك «احتياطي بيئي». العجز يعني أن البلد يستهلك أكثر مما تجدده أنظمته الطبيعية، فيعتمد على الاستيراد أو على استنزاف الرصيد الطبيعي.</p>
+<p data-l="fr">Déficit = empreinte − biocapacité, lorsque l’empreinte est supérieure. Si la biocapacité est supérieure, on parle de « réserve écologique ». Un déficit signifie que le pays consomme plus que ses écosystèmes ne renouvellent, et dépend donc des importations ou de l’épuisement de son capital naturel.</p></div>
+<div class="def"><strong data-l="ar">الهكتار العالمي (gha)</strong><strong data-l="fr">Hectare global (gha)</strong>
+<p data-l="ar">وحدة قياس: هكتار واحد بإنتاجية بيولوجية تساوي المتوسط العالمي. تُعدَّل المساحات حسب إنتاجيتها حتى يمكن جمعها ومقارنتها بين البلدان والسنوات. تُعرض الأرقام عادةً «لكل فرد» (gha/فرد).</p>
+<p data-l="fr">Unité de mesure : un hectare ayant la productivité biologique moyenne mondiale. Les surfaces sont pondérées selon leur productivité afin de pouvoir être additionnées et comparées entre pays et entre années. Les chiffres sont généralement exprimés « par personne » (gha/hab).</p></div>
+</div>
+</section>
+
+<section class="card">
+<h2 data-l="ar">٣. البيانات المرجعية المنشورة لتونس — سنة 2022</h2><h2 data-l="fr">3. Données de référence publiées pour la Tunisie — année 2022</h2>
+<div class="kpis">
+<div class="kpi"><b>1.4</b><span data-l="ar">البصمة البيئية<br>gha للفرد</span><span data-l="fr">Empreinte écologique<br>gha / personne</span></div>
+<div class="kpi"><b>0.7</b><span data-l="ar">القدرة البيولوجية<br>gha للفرد</span><span data-l="fr">Biocapacité<br>gha / personne</span></div>
+<div class="kpi"><b>0.7</b><span data-l="ar">العجز البيئي<br>gha للفرد</span><span data-l="fr">Déficit écologique<br>gha / personne</span></div>
+</div>
+<div class="bars" aria-label="1.4 vs 0.7">
+<div class="brow"><div class="lbl"><span data-l="ar">البصمة البيئية</span><span data-l="fr">Empreinte</span><b dir="ltr">1.4 gha</b></div><div class="track"><i style="width:100%"></i></div></div>
+<div class="brow"><div class="lbl"><span data-l="ar">القدرة البيولوجية</span><span data-l="fr">Biocapacité</span><b dir="ltr">0.7 gha</b></div><div class="track"><i class="gold" style="width:50%"></i></div></div>
+</div>
+<p data-l="ar">البصمة (1.4) أكبر بمرتين تقريباً من القدرة البيولوجية (0.7)، أي أن الفرق (0.7 gha للفرد) هو العجز.</p>
+<p data-l="fr">L’empreinte (1,4) est environ deux fois supérieure à la biocapacité (0,7) ; l’écart (0,7 gha par personne) constitue le déficit.</p>
+
+<h3 data-l="ar">تركيب البصمة البيئية حسب نوع الأرض (٪)</h3><h3 data-l="fr">Composition de l’empreinte par type de surface (%)</h3>
+<div class="bars">
+<div class="brow"><div class="lbl"><span data-l="ar">الكربون</span><span data-l="fr">Carbone</span><b dir="ltr">63%</b></div><div class="track"><i style="width:63%"></i></div></div>
+<div class="brow"><div class="lbl"><span data-l="ar">المنتجات الغابية</span><span data-l="fr">Produits forestiers</span><b dir="ltr">15%</b></div><div class="track"><i style="width:15%"></i></div></div>
+<div class="brow"><div class="lbl"><span data-l="ar">الأراضي الزراعية</span><span data-l="fr">Terres cultivées</span><b dir="ltr">9%</b></div><div class="track"><i style="width:9%"></i></div></div>
+<div class="brow"><div class="lbl"><span data-l="ar">الصيد (مناطق الصيد البحري)</span><span data-l="fr">Pêche (zones de pêche)</span><b dir="ltr">6%</b></div><div class="track"><i style="width:6%"></i></div></div>
+<div class="brow"><div class="lbl"><span data-l="ar">المراعي</span><span data-l="fr">Pâturages</span><b dir="ltr">5%</b></div><div class="track"><i style="width:5%"></i></div></div>
+<div class="brow"><div class="lbl"><span data-l="ar">الأراضي المبنية</span><span data-l="fr">Terres bâties</span><b dir="ltr">2%</b></div><div class="track"><i style="width:2%"></i></div></div>
+</div>
+<p data-l="ar">المجموع 100%. يهيمن الكربون (امتصاص انبعاثات الوقود الأحفوري) على التركيب.</p>
+<p data-l="fr">Total : 100 %. Le carbone (absorption des émissions issues des énergies fossiles) domine la composition.</p>
+
+<div class="notice" data-l="ar"><b>ملاحظات حول هذه الأرقام:</b> (١) هي أرقام وطنية متوسطة لكل فرد، لا تصف أي شخص بعينه. (٢) تُراجَع الحسابات الوطنية وتُنشر طبعات جديدة سنوياً، وقد تختلف قيمة سنة 2022 قليلاً من طبعة إلى أخرى؛ ننصح بالتحقق من الطبعة المعتمدة قبل أي استشهاد رسمي. (٣) تؤكد مقالة وكالة النهوض بالصناعة والتجديد (المصدر ١) قيمة العجز (‑0.7 gha/فرد في 2022) ونسبة الكربون (63%)؛ أما بقية الأرقام فمصدرها بيانات الشبكة العالمية للبصمة (المصادر ٢ إلى ٥) ويجب مطابقتها مع ملف البيانات الرسمي عند النشر.</div>
+<div class="notice" data-l="fr"><b>À propos de ces chiffres :</b> (1) Ce sont des moyennes nationales par personne ; elles ne décrivent aucun individu en particulier. (2) Les comptes nationaux sont révisés et de nouvelles éditions paraissent chaque année : la valeur de 2022 peut varier légèrement d’une édition à l’autre ; vérifiez l’édition retenue avant toute citation officielle. (3) L’article de l’APII (source 1) confirme la valeur du déficit (−0,7 gha/hab en 2022) et la part du carbone (63 %) ; les autres valeurs proviennent des données de Global Footprint Network (sources 2 à 5) et doivent être recoupées avec le fichier de données officiel avant publication.</div>
+  </section>
+  <section class="card">
+<h2 data-l="ar">٤. لماذا لا نحوّل الإجابات إلى gha؟</h2><h2 data-l="fr">4. Pourquoi ne pas convertir les réponses en gha ?</h2>
+<p data-l="ar">البصمة البيئية تُحسب من <b>كميات</b> قابلة للقياس (كيلوواط ساعة، لترات وقود، كيلوغرامات من الأغذية، مبالغ الإنفاق...) مضروبة في معاملات علمية موثقة. إجابة مثل «أحياناً» أو «غالباً» لا تحمل كمية، وأي معامل يُخترع لتحويلها إلى هكتارات سيعطي رقماً يبدو دقيقاً لكنه لا أساس له. لذلك:</p>
+<p data-l="fr">L’empreinte écologique se calcule à partir de <b>quantités</b> mesurables (kWh, litres de carburant, kilogrammes d’aliments, dépenses…) multipliées par des coefficients scientifiques documentés. Une réponse comme « parfois » ou « souvent » ne contient aucune quantité ; tout coefficient inventé pour la convertir en hectares produirait un chiffre d’apparence précise mais sans fondement. C’est pourquoi :</p>
+<ul data-l="ar"><li>لا يعرض الاستبيان أي رقم بوحدة gha لإجابات المشاركين.</li><li>لا يزعم أي تطابق مع حاسبات البصمة الأخرى.</li><li>يُعرض «مؤشر السلوك البيئي» منفصلاً وبوضوح أنه ليس بصمة.</li></ul>
+<ul data-l="fr"><li>le questionnaire n’affiche aucun chiffre en gha pour les réponses des participants ;</li><li>il ne prétend à aucune équivalence avec d’autres calculateurs d’empreinte ;</li><li>l’« indice de comportement » est présenté séparément, avec la mention explicite qu’il n’est pas une empreinte.</li></ul>
+
+<h3 data-l="ar">كيف يعمل مؤشر السلوك التجريبي؟</h3><h3 data-l="fr">Comment fonctionne l’indice pilote de comportement ?</h3>
+<ul data-l="ar">
+<li>كل خيار جواب يأخذ درجة من 0 إلى 100 حسب مدى حمايته للبيئة (مثال: إغلاق الصنبور = 100، تركه مفتوحاً = 0، «أحياناً» = 50). هذا ترتيب تقديري وليس قياساً فيزيائياً.</li>
+<li>تُستبعد الإجابات التي لا تعبّر عن سلوك قابل للمقارنة: «لا ينطبق عليّ»، «لا أعرف»، «لا تتوفر لي وسيلة/نقطة جمع...»، حتى لا يُعاقَب من لا يملك الخيار.</li>
+<li>سؤال واحد (استعمال الطاقة الشمسية في الأسرة) وصفي فقط ولا يدخل في المؤشر لأنه يعكس تجهيزات الأسرة لا سلوك الفرد.</li>
+<li>أسئلة المعرفة والاهتمام (ستة أسئلة) تُحسب في مؤشر مستقل عن السلوك.</li>
+<li>مؤشر كل محور = متوسط درجات أسئلة السلوك المجاب عنها فيه؛ والمؤشر العام = متوسط المحاور بوزن متساوٍ.</li>
+<li>الدرجات المعتمدة هي افتراضات المشروع التجريبية ويمكن مراجعتها؛ ولم تخضع لمعايرة أو تحقق إحصائي.</li>
+</ul>
+<ul data-l="fr">
+<li>Chaque choix reçoit une note de 0 à 100 selon son caractère protecteur de l’environnement (ex. : fermer le robinet = 100, le laisser ouvert = 0, « parfois » = 50). Il s’agit d’un classement estimatif, pas d’une mesure physique.</li>
+<li>Les réponses qui n’expriment pas un comportement comparable sont exclues : « sans objet », « je ne sais pas », « aucun moyen / point de collecte disponible… », afin de ne pas pénaliser les personnes qui n’ont pas l’option.</li>
+<li>Une question (usage de l’énergie solaire par la famille) est purement descriptive et n’entre pas dans l’indice, car elle reflète l’équipement du foyer et non le comportement de la personne.</li>
+<li>Les questions de connaissance et d’intérêt (six questions) forment un indice distinct du comportement.</li>
+<li>L’indice d’un domaine = moyenne des notes des questions de comportement auxquelles il a été répondu ; l’indice global = moyenne des domaines à poids égal.</li>
+<li>Les notes retenues sont des hypothèses du projet pilote, révisables ; elles n’ont fait l’objet ni d’un étalonnage ni d’une validation statistique.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2 data-l="ar">٥. البيانات الكمية المطلوبة مستقبلاً لحساب بصمة فردية موثوقة</h2><h2 data-l="fr">5. Données quantitatives nécessaires pour un futur calcul individuel fiable</h2>
+<p data-l="ar">لحساب بصمة فردية أو أسرية بشكل علمي يلزم جمع كميات فعلية في أربعة مجالات، ثم تحويلها بمعاملات موثقة ومرخّصة من مصدر معتمد (مع ذكر الطبعة والمصدر):</p>
+<p data-l="fr">Pour calculer scientifiquement une empreinte individuelle ou familiale, il faut recueillir des quantités réelles dans quatre domaines, puis les convertir avec des coefficients documentés et sous licence issus d’une source reconnue (en citant l’édition et la source) :</p>
+<div class="tw"><table>
+<thead><tr><th data-l="ar">المجال</th><th data-l="fr">Domaine</th><th data-l="ar">البيانات المطلوبة</th><th data-l="fr">Données requises</th><th data-l="ar">وحدات / ملاحظات</th><th data-l="fr">Unités / remarques</th></tr></thead>
+<tbody>
+<tr><td data-l="ar"><b>الغذاء</b></td><td data-l="fr"><b>Alimentation</b></td>
+<td data-l="ar">كميات أسبوعية أو شهرية حسب فئات: الحبوب، الخضر والغلال، اللحوم الحمراء والبيضاء، الأسماك، الألبان والبيض، الزيوت، السكر، المشروبات؛ نسبة المنتجات المستوردة؛ نسبة الطعام المهدر.</td>
+<td data-l="fr">Quantités hebdomadaires ou mensuelles par catégorie : céréales, fruits et légumes, viandes rouges et blanches, poissons, produits laitiers et œufs, huiles, sucre, boissons ; part des produits importés ; part du gaspillage.</td>
+<td data-l="ar">كغ أو لتر لكل فرد؛ يمكن الاستئناس ببيانات الإنفاق الوطنية (المصدر ٦) لتقدير الفئات.</td>
+<td data-l="fr">kg ou litres par personne ; les données nationales de dépenses (source 6) peuvent aider à cadrer les catégories.</td></tr>
+<tr><td data-l="ar"><b>الطاقة المنزلية</b></td><td data-l="fr"><b>Énergie domestique</b></td>
+<td data-l="ar">استهلاك الكهرباء والغاز (فواتير 12 شهراً)، قوارير الغاز، الوقود أو الحطب للتدفئة، عدد أفراد الأسرة، مساحة السكن، وجود تسخين شمسي أو ألواح كهروضوئية وإنتاجها.</td>
+<td data-l="fr">Consommation d’électricité et de gaz (factures sur 12 mois), bouteilles de gaz, combustible ou bois de chauffage, nombre de personnes du foyer, surface du logement, présence d’un chauffe-eau solaire ou de panneaux photovoltaïques et leur production.</td>
+<td data-l="ar">كيلوواط ساعة، م³ غاز، عدد القوارير؛ تُقسَّم الكميات على عدد أفراد الأسرة.</td>
+<td data-l="fr">kWh, m³ de gaz, nombre de bouteilles ; les quantités sont réparties par personne du foyer.</td></tr>
+<tr><td data-l="ar"><b>النقل</b></td><td data-l="fr"><b>Transport</b></td>
+<td data-l="ar">المسافة السنوية (كم) لكل وسيلة: سيارة خاصة، لواج، سيارة أجرة، حافلة، مترو، قطار، دراجة نارية؛ نوع الوقود واستهلاك السيارة؛ عدد الركاب؛ رحلات الطيران (عدد وطول).</td>
+<td data-l="fr">Distance annuelle (km) par mode : voiture, louage, taxi, bus, métro, train, deux-roues motorisé ; type de carburant et consommation du véhicule ; nombre de passagers ; vols (nombre et distance).</td>
+<td data-l="ar">كم أو راكب‑كم؛ لتر لكل 100 كم.</td>
+<td data-l="fr">km ou passager‑km ; litres aux 100 km.</td></tr>
+<tr><td data-l="ar"><b>السلع والخدمات</b></td><td data-l="fr"><b>Biens et services</b></td>
+<td data-l="ar">مشتريات الملابس والأجهزة الإلكترونية والأثاث والمنزل، الإنفاق على الخدمات (صحة، تعليم، اتصالات، ترفيه، سياحة)، نسبة المشتريات المستعملة أو المصلَّحة، النفايات المنتجة وما يُفرَز منها.</td>
+<td data-l="fr">Achats de vêtements, appareils électroniques, meubles et équipement du foyer ; dépenses de services (santé, éducation, communication, loisirs, tourisme) ; part des achats d’occasion ou réparés ; déchets produits et part triée.</td>
+<td data-l="ar">دينار تونسي سنوياً لكل فئة (يُحوَّل بمعاملات مبنية على جداول المدخلات والمخرجات)، أو عدد القطع.</td>
+<td data-l="fr">Dinars tunisiens par an et par catégorie (convertis avec des coefficients issus de tables entrées‑sorties), ou nombre d’articles.</td></tr>
+</tbody></table></div>
+<p data-l="ar"><b>شروط إضافية:</b> مدة مرجعية موحّدة (12 شهراً)؛ أسئلة بكميات لا بتكرارات نوعية؛ معاملات تحويل منشورة مع طبعتها وترخيصها؛ تقدير لعدم اليقين؛ مراجعة علمية قبل النشر؛ وحماية البيانات الشخصية للمشاركين.</p>
+<p data-l="fr"><b>Conditions complémentaires :</b> période de référence unique (12 mois) ; questions en quantités et non en fréquences qualitatives ; coefficients de conversion publiés avec leur édition et leur licence ; estimation de l’incertitude ; relecture scientifique avant publication ; protection des données personnelles des participants.</p>
+</section>
+
+<section class="card">
+<h2 data-l="ar">٦. حدود هذا الإصدار</h2><h2 data-l="fr">6. Limites de cette version</h2>
+<ul data-l="ar"><li>نسخة تجريبية للتوعية وجمع الإجابات، وليست قياساً علمياً للبصمة البيئية ولا تدّعي اعتماداً رسمياً.</li><li>الإجابات ذاتية التصريح وقد تتأثر بالمرغوبية الاجتماعية.</li><li>تُحفظ الإجابات في متصفح الجهاز فقط ولا تُرسَل إلى أي خادم.</li><li>الأرقام الوطنية لا تُستخدم لتقييم الأفراد.</li></ul>
+<ul data-l="fr"><li>Version pilote de sensibilisation et de collecte de réponses ; ce n’est ni une mesure scientifique de l’empreinte écologique ni un outil officiellement approuvé.</li><li>Les réponses sont déclaratives et peuvent être influencées par la désirabilité sociale.</li><li>Les réponses sont enregistrées uniquement dans le navigateur de l’appareil et ne sont envoyées à aucun serveur.</li><li>Les chiffres nationaux ne servent pas à évaluer des individus.</li></ul>
+</section>
+
+<section class="card" id="sources">
+<h2 data-l="ar">٧. المصادر</h2><h2 data-l="fr">7. Sources</h2>
+<ol class="src" style="padding:0">
+<li><span data-l="ar">١. وكالة النهوض بالصناعة والتجديد — «مجلة الصناعة» العدد 143 (أكتوبر 2024): تحليل البصمة البيئية والعجز البيئي لتونس.</span><span data-l="fr">1. APII — « Le Courrier de l’Industrie » n° 143 (octobre 2024) : analyse de l’empreinte et du déficit écologiques de la Tunisie.</span><br><a href="https://www.tunisieindustrie.nat.tn/fr/download/ci/ci-es.pdf" target="_blank" rel="noopener noreferrer">https://www.tunisieindustrie.nat.tn/fr/download/ci/ci-es.pdf</a></li>
+<li><span data-l="ar">٢. الشبكة العالمية للبصمة (Global Footprint Network) — الحزمة المجانية للبيانات العامة (الحسابات الوطنية للبصمة والقدرة البيولوجية). الترخيص CC BY‑SA 4.0 ويشترط ذكر المصدر.</span><span data-l="fr">2. Global Footprint Network — Free public data package (National Footprint and Biocapacity Accounts). Licence CC BY‑SA 4.0, citation de la source obligatoire.</span><br><a href="https://footprintnetwork.org/licenses/public-data-package-free/" target="_blank" rel="noopener noreferrer">https://footprintnetwork.org/licenses/public-data-package-free/</a></li>
+<li><span data-l="ar">٣. مبادرة البصمة البيئية بجامعة يورك (كندا) — صفحة البيانات والحسابات الوطنية للبصمة والقدرة البيولوجية.</span><span data-l="fr">3. Ecological Footprint Initiative, York University (Canada) — page des données et des comptes nationaux d’empreinte et de biocapacité.</span><br><a href="https://footprint.info.yorku.ca/data/" target="_blank" rel="noopener noreferrer">https://footprint.info.yorku.ca/data/</a></li>
+<li><span data-l="ar">٤. الشبكة العالمية للبصمة — البيانات والمنهجية (تعريفات البصمة والقدرة البيولوجية والعجز والهكتار العالمي).</span><span data-l="fr">4. Global Footprint Network — Data and methodology (définitions de l’empreinte, de la biocapacité, du déficit et du hectare global).</span><br><a href="https://footprintnetwork.org/resources/data/" target="_blank" rel="noopener noreferrer">https://footprintnetwork.org/resources/data/</a></li>
+<li><span data-l="ar">٥. الشبكة العالمية للبصمة — درجات جودة البيانات لكل بلد.</span><span data-l="fr">5. Global Footprint Network — Scores de qualité des données par pays.</span><br><a href="https://footprintnetwork.org/data-quality-scores/" target="_blank" rel="noopener noreferrer">https://footprintnetwork.org/data-quality-scores/</a></li>
+<li><span data-l="ar">٦. المعهد الوطني للإحصاء (تونس) — المسح الوطني حول ميزانية الأسر واستهلاكها ومستوى عيشها 2021.</span><span data-l="fr">6. Institut National de la Statistique (Tunisie) — Enquête nationale sur le budget, la consommation et le niveau de vie des ménages 2021.</span><br><a href="https://www.ins.tn/enquetes/enquete-nationale-sur-le-budget-la-consommation-et-le-niveau-de-vie-des-menages-2021" target="_blank" rel="noopener noreferrer">https://www.ins.tn/enquetes/enquete-nationale-sur-le-budget-la-consommation-et-le-niveau-de-vie-des-menages-2021</a></li>
+</ol>
+<p class="notice info" data-l="ar">عند إعادة استعمال بيانات الشبكة العالمية للبصمة يجب ذكر المصدر بوضوح وفق شروط الترخيص المنشورة في الرابط ٢.</p>
+<p class="notice info" data-l="fr">En cas de réutilisation des données de Global Footprint Network, la source doit être clairement citée selon les conditions de licence publiées au lien 2.</p>
+</section>
+</main>
+<button id="themeToggle" type="button">☾</button>
+<footer>
+<div>من إعداد استوديوهات حبيب نصير</div>
+<div dir="ltr">Réalisé par Habib Nsir Studios</div>
+<div>بصمة تونس – Empreinte Tunisie · الإصدار التجريبي 1.1 · نوفمبر 2026</div>
+</footer>
+<script>
+(function(){
+ var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+ var lang=store.get("empreinte_lang")==="fr"?"fr":"ar";
+ var lb=document.getElementById("lang"),tg=document.getElementById("themeToggle");
+ function applyLang(){
+  document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  lb.textContent=lang==="ar"?"FR":"عربي";
+  tg.setAttribute("aria-label",lang==="ar"?"تبديل الوضع الليلي":"Basculer le mode sombre");
+  document.title=lang==="ar"?"المنهجية العلمية والمصادر | بصمة تونس":"Méthodologie et sources | Empreinte Tunisie";
+ }
+ function setTheme(d){
+  document.body.classList.toggle("dark",d);tg.textContent=d?"☀":"☾";
+  var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=d?"#13251d":"#0b5d45";
+ }
+ lb.onclick=function(){lang=lang==="ar"?"fr":"ar";store.set("empreinte_lang",lang);applyLang()};
+ tg.onclick=function(){var v=!document.body.classList.contains("dark");store.set("empreinte_theme",v?"dark":"light");setTheme(v)};
+ setTheme(store.get("empreinte_theme")==="dark");applyLang();
+})();
+</script>
+</body>
+  </html>
