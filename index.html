@@ -4,32 +4,80 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b5d45">
+<meta name="description" content="بصمة تونس | Empreinte Tunisie — استبيان توعوي للسلوك البيئي في تونس / Questionnaire de sensibilisation aux comportements environnementaux en Tunisie">
 <title>بصمة تونس | Empreinte Tunisie</title>
 <style>
-:root{--green:#0b5d45;--green2:#14855f;--mint:#e8f5ee;--gold:#c39b36;--ink:#18352b;--muted:#687b73;--line:#dce8e1;--paper:#fff;--bg:#f3f7f4}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7}
-header{background:linear-gradient(135deg,#073f31,#12805b);color:#fff;padding:24px 16px 30px;text-align:center}
+:root{--green:#0b5d45;--green2:#14855f;--mint:#e8f5ee;--gold:#c6a45a;--ink:#172b24;--muted:#69766f;--line:#dce3dc;--paper:#fff;--bg:#f4f5ef;--accent:#176447;--soft:#eaf2ec}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7;transition:background .25s,color .25s}
+header{background:linear-gradient(135deg,#073f31,#12805b);color:#fff;padding:24px 16px 30px;text-align:center;position:relative}
 header .leaf{font-size:32px}header h1{margin:4px 0;font-size:clamp(25px,6vw,38px)}header p{margin:3px auto;max-width:680px;color:#e1f3e9}
-.wrap{max-width:900px;margin:18px auto;padding:0 13px}.panel,.axis,.question,.result{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:17px;margin:13px 0;box-shadow:0 5px 18px #1232}
+.wrap{max-width:900px;margin:18px auto;padding:0 13px}
+.panel,.axis,.question,.result{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:17px;margin:13px 0;box-shadow:0 5px 18px #1232}
 .actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:15px 0}
-button,.btn{border:0;border-radius:12px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer;background:var(--green);color:white}
-button.secondary{background:#e9f3ed;color:var(--green);border:1px solid #c9dfd2}
-button.gold{background:#a77b16;color:white}button:disabled{opacity:.45;cursor:not-allowed}
+button,.btn{border:0;border-radius:12px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer;background:var(--green);color:#fff;text-decoration:none;display:inline-block;line-height:1.7}
+button.secondary,.btn.secondary{background:#e9f3ed;color:var(--green);border:1px solid #c9dfd2}
+button.gold{background:#a77b16;color:#fff}button:disabled{opacity:.45;cursor:not-allowed}
 .progress{height:10px;background:#e5eee8;border-radius:20px;overflow:hidden;margin:10px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,#0b5d45,#61b78a);transition:.2s}
 .small{color:var(--muted);font-size:13px}.axis h2{margin:0;color:var(--green);font-size:20px}.axis-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .question{padding:15px}.qtop{display:flex;gap:10px;align-items:flex-start}.num{background:var(--mint);color:var(--green);font-weight:800;border-radius:10px;padding:3px 9px;min-width:35px;text-align:center}
 .qtitle{font-weight:750;margin:0 0 9px}.fr{display:block;color:var(--muted);font-size:13px;font-weight:500;direction:ltr;text-align:left;margin-top:3px}
+html[dir="ltr"] .fr{direction:rtl;text-align:right}
 .options{display:grid;gap:8px;margin-top:10px}.opt{display:flex;gap:9px;align-items:flex-start;padding:10px 11px;border:1px solid var(--line);border-radius:11px;cursor:pointer;background:#fff}.opt:has(input:checked){border-color:var(--green2);background:#eff8f2}.opt input{margin-top:7px;accent-color:var(--green);width:17px;height:17px;flex:0 0 auto}
-footer{text-align:center;color:var(--muted);font-size:13px;padding:25px 10px} .hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:25px 10px}
 #lang{position:absolute;left:13px;top:13px;background:#ffffff22;border:1px solid #ffffff66}
+html[dir="ltr"] #lang{left:auto;right:13px}
 .notice{background:#fff8e8;border:1px solid #ead7a6;color:#684e14;border-radius:12px;padding:12px;font-size:13px}
-@media(min-width:700px){.options{grid-template-columns:1fr 1fr}.wrap{padding:0 20px}}
-@media print{body{background:white}header{background:white;color:#123}header p{color:#345}.actions,#lang{display:none!important}.panel,.axis,.question{box-shadow:none;break-inside:avoid}.opt{break-inside:avoid}}
+.notice.info{background:#eef6f1;border-color:#c9dfd2;color:#1d4a39}
+body.dark{--bg:#101a16;--paper:#192720;--ink:#edf4ee;--muted:#a9b8ae;--line:#34483d;--accent:#83c5a1;--soft:#24382d;--gold:#d9bb73}
+body.dark header{background:#13251d}
+body.dark .panel,body.dark .question,body.dark .axis,body.dark .result{background:var(--paper);border-color:var(--line);box-shadow:none}
+body.dark .opt{background:#1d2d25;border-color:var(--line);color:var(--ink)}
+body.dark .opt:has(input:checked){background:#294435;border-color:var(--accent)}
+body.dark .notice{background:#3a3321;color:#f0dfad;border-color:#65552e}
+body.dark .notice.info{background:#1f3329;color:#cfe8da;border-color:#34483d}
+body.dark .num{background:var(--soft);color:var(--accent)}
+body.dark .axis h2{color:var(--accent)}
+body.dark button.secondary,body.dark .btn.secondary{background:var(--soft);color:var(--accent);border-color:var(--line)}
+body.dark .progress{background:var(--line)}
+#questionnaire{display:none!important}
+body.full #questionnaire{display:block!important}
+#stepper{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,32px);margin:18px 0;min-height:340px;box-shadow:0 12px 35px #13251d0c}
+.step-meta{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--muted);font-size:13px}
+.step-kicker{color:var(--accent);font-weight:800;letter-spacing:.04em}
+.step-question{font-size:clamp(21px,4vw,30px);line-height:1.55;margin:26px 0 7px;font-weight:800}
+.step-fr{direction:ltr;text-align:left;color:var(--muted);font-size:15px;line-height:1.6}
+html[dir="ltr"] .step-fr{direction:rtl;text-align:right}
+.step-options{display:grid;gap:10px;margin:25px 0}
+.step-option{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:14px 15px;cursor:pointer;background:var(--paper);transition:.18s}
+.step-option:hover{border-color:var(--accent);transform:translateY(-1px)}
+.step-option.selected{background:var(--soft);border:2px solid var(--accent);padding:13px 14px}
+.step-option input{accent-color:var(--accent);width:18px;height:18px;margin:4px 0 0;flex:0 0 auto}
+.step-nav{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:22px}
+.step-nav button{min-width:112px}
+.step-nav .quiet{background:var(--soft);color:var(--accent);border:1px solid var(--line)}
+.step-dots{height:5px;background:var(--line);border-radius:9px;overflow:hidden;margin:14px 0}
+.step-dots span{display:block;height:100%;background:var(--accent);transition:width .25s}
+#themeToggle{position:fixed;z-index:5;bottom:18px;left:16px;border-radius:50%;width:48px;height:48px;padding:0;box-shadow:0 5px 20px #0002;font-size:19px}
+#stepResult{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;margin:16px 0}
+#stepResult h2,#stepResult h3{margin:6px 0}
+#stepResult h3{font-size:17px;color:var(--accent)}
+.axis-result{padding:12px 0;border-bottom:1px solid var(--line)}
+.axis-result:last-child{border:0}
+.axis-track{height:7px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:7px}
+.axis-track span{display:block;height:100%;background:var(--accent)}
+.idx-box{border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0;background:var(--soft)}
+.idx-big{font-size:34px;font-weight:800;color:var(--accent);line-height:1.2}
+.sep{border-top:2px dashed var(--line);margin:20px 0 6px}
+@media(min-width:700px){.options{grid-template-columns:1fr 1fr}.wrap{padding:0 20px}#stepper{padding:38px 44px}.step-options{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{body{background:#fff}header{background:#fff;color:#123}header p{color:#345}.actions,#lang,#stepper,#themeToggle{display:none!important}#questionnaire{display:block!important}.panel,.axis,.question{box-shadow:none;break-inside:avoid}.opt{break-inside:avoid}}
 </style>
 </head>
 <body>
 <header>
-<button id="lang" onclick="toggleLang()">FR</button>
+<button id="lang" type="button">FR</button>
 <div class="leaf">🌿 🇹🇳</div>
 <h1>بصمة تونس</h1>
 <p>بصمتك اليوم، مستقبل تونس غداً.</p>
@@ -37,29 +85,59 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:25px 10px} .h
 </header>
 <main class="wrap">
 <section class="panel">
-<h2 id="introTitle">استبيان البصمة البيئية والسلوك البيئي</h2>
-<p id="introText">يساعد هذا الاستبيان على فهم العادات اليومية والوعي البيئي في ستة مجالات. لا توجد إجابات صحيحة أو خاطئة؛ اختر ما يعبّر عن واقعك.</p>
-<div class="notice" id="notice">هذه نسخة تجريبية أولية مخصّصة لجمع الإجابات والتوعية. لا تمثّل قياساً علمياً نهائياً للبصمة البيئية، ولا تدّعي اعتماداً رسمياً من أي جهة.</div>
+<h2 id="introTitle"></h2>
+<p id="introText"></p>
+<div class="notice" id="notice"></div>
 <div class="progress"><div class="bar" id="bar"></div></div>
-<div class="small" id="progressText">0 من 40 إجابة</div>
+<div class="small" id="progressText"></div>
 <div class="actions">
-<button onclick="showAll()">عرض الاستبيان كاملاً</button>
-<button class="secondary" onclick="showResults()">عرض ملخّص الإجابات</button>
-<button class="secondary" onclick="window.print()">طباعة / حفظ PDF</button>
-<button class="secondary" onclick="exportAnswers()">تنزيل الإجابات</button>
-<button class="gold" onclick="resetAnswers()">مسح الإجابات</button>
+<button type="button" id="btnAll"></button>
+<button type="button" class="secondary" id="btnRes"></button>
+<button type="button" class="secondary" id="btnPrint"></button>
+<button type="button" class="secondary" id="btnExport"></button>
+<a class="btn secondary" id="btnMeth" href="methodology.html"></a>
+<button type="button" class="gold" id="btnReset"></button>
 </div>
 </section>
+
 <div id="questionnaire"></div>
-<section class="result hidden" id="results">
-<h2 id="resultTitle">ملخّص المشاركة</h2><div id="resultBody"></div>
-<div class="actions"><button onclick="hideResults()">العودة للاستبيان</button><button class="secondary" onclick="exportAnswers()">تنزيل الإجابات</button></div>
+
+<section id="stepper" aria-live="polite">
+ <div class="step-meta"><span class="step-kicker" id="stepAxis"></span><span id="stepCount"></span></div>
+ <div class="step-dots"><span id="stepBar"></span></div>
+ <div class="step-question" id="stepQuestion"></div>
+ <div class="step-fr" id="stepFrench"></div>
+ <div class="step-options" id="stepOptions"></div>
+ <div class="step-nav">
+  <button class="quiet" id="stepPrev" type="button"></button>
+  <button id="stepNext" type="button"></button>
+ </div>
+</section>
+
+<section id="stepResult" hidden>
+ <h2 id="rTitle"></h2>
+ <p id="rIntro"></p>
+ <h3 id="rIdxTitle"></h3>
+ <div class="idx-box"><div class="idx-big" id="rOverall"></div><div class="small" id="rOverallNote"></div></div>
+ <div id="stepResultAxes"></div>
+ <div class="idx-box"><strong id="rKnowTitle"></strong><div class="idx-big" id="rKnow"></div><div class="axis-track"><span id="rKnowBar"></span></div></div>
+ <p class="notice info" id="rIdxNote"></p>
+ <div class="sep"></div>
+ <h3 id="rFpTitle"></h3>
+ <p class="notice" id="rFpNote"></p>
+ <div class="actions">
+  <button id="stepBack" type="button"></button>
+  <a class="btn secondary" id="rMeth" href="methodology.html"></a>
+  <button class="secondary" id="stepPrint" type="button"></button>
+  <button class="secondary" id="stepExport" type="button"></button>
+ </div>
 </section>
 </main>
+<button id="themeToggle" type="button">☾</button>
 <footer>
-<div>من إعداد استوديوهات حبيب نصير</div>
+<div>من إعداد استوديوهات المطور حبيب نصير</div>
 <div dir="ltr">Réalisé par Habib Nsir Studios</div>
-<div>بصمة تونس – Empreinte Tunisie · الإصدار التجريبي 1.0 · نوفمبر 2026</div>
+<div>بصمة تونس – Empreinte Tunisie · الإصدار التجريبي 1.1 · نوفمبر 2026</div>
 </footer>
 <script>
 const axes = [
@@ -96,7 +174,8 @@ const axes = [
 ["هل تستعمل وسائل النقل العمومي عندما تكون متاحة ومناسبة لوجهتك؟","Utilisez-vous les transports publics lorsqu’ils sont disponibles et adaptés à votre destination ?",["بانتظام.","أحياناً.","نادراً أو أبداً.","لا تتوفر لي وسيلة مناسبة."],["Régulièrement.","Parfois.","Rarement ou jamais.","Aucun moyen adapté n’est disponible pour moi."]],
 ["إذا كانت لديك إمكانية استعمال سيارة خاصة، هل تتشارك الرحلة مع أشخاص آخرين متجهين إلى المكان نفسه؟","Si vous avez accès à une voiture, partagez-vous le trajet avec d’autres personnes allant au même endroit ?",["غالباً.","أحياناً.","نادراً أو أبداً.","لا تتوفر لي سيارة خاصة."],["Souvent.","Parfois.","Rarement ou jamais.","Je n’ai pas accès à une voiture personnelle."]],
 ["كيف تنظم تنقلاتك اليومية؟","Comment organisez-vous vos déplacements quotidiens ?",["أجمع عدة مشاوير في رحلة واحدة لتقليل التنقلات.","أخطط لبعض تنقلاتي فقط.","أتنقل عدة مرات دون تخطيط مسبق."],["Je regroupe plusieurs déplacements en un seul trajet.","Je planifie seulement certains déplacements.","Je fais plusieurs trajets sans planification préalable."]],
-["هل تتجنب استعمال السيارة في الحالات التي تتوفر فيها وسيلة تنقل أخرى مناسبة؟","Évitez-vous la voiture lorsqu’un autre moyen de transport adapté est disponible ?",["نعم، غالباً.","أحياناً.","نادراً.","لا أملك سيارة خاصة."],["Oui, souvent.","Parfois.","Rarement.","Je ne possède pas de voiture personnelle."]],["هل تعرف أن وسائل النقل المختلفة تساهم بدرجات متفاوتة في انبعاثات الغازات الدفيئة؟","Savez-vous que les différents moyens de transport contribuent différemment aux émissions de gaz à effet de serre ?",["نعم، وأعرف بعض أسباب الاختلاف.","سمعت بذلك لكن معرفتي محدودة.","لا أعرف."],["Oui, et je connais certaines raisons de ces différences.","J’en ai entendu parler, mais mes connaissances sont limitées.","Non, je ne sais pas."]]
+["هل تتجنب استعمال السيارة في الحالات التي تتوفر فيها وسيلة تنقل أخرى مناسبة؟","Évitez-vous la voiture lorsqu’un autre moyen de transport adapté est disponible ?",["نعم، غالباً.","أحياناً.","نادراً.","لا أملك سيارة خاصة."],["Oui, souvent.","Parfois.","Rarement.","Je ne possède pas de voiture personnelle."]],
+["هل تعرف أن وسائل النقل المختلفة تساهم بدرجات متفاوتة في انبعاثات الغازات الدفيئة؟","Savez-vous que les différents moyens de transport contribuent différemment aux émissions de gaz à effet de serre ?",["نعم، وأعرف بعض أسباب الاختلاف.","سمعت بذلك لكن معرفتي محدودة.","لا أعرف."],["Oui, et je connais certaines raisons de ces différences.","J’en ai entendu parler, mais mes connaissances sont limitées.","Non, je ne sais pas."]]
 ]},
 {ar:"النفايات والاستهلاك المسؤول ♻️",fr:"Déchets et consommation responsable ♻️",qs:[
 ["كيف تتعامل مع النفايات المنزلية؟","Comment gérez-vous les déchets ménagers ?",["أفرزها حسب نوعها (بلاستيك، ورق، زجاج وغيرها).","أفرز بعضها فقط.","أضع جميع النفايات في كيس واحد.","لا أشارك في هذه العملية."],["Je les trie par type (plastique, papier, verre, etc.).","Je n’en trie qu’une partie.","Je mets tous les déchets dans un seul sac.","Je ne participe pas à cette opération."]],
@@ -115,190 +194,242 @@ const axes = [
 ["ما مدى اهتمامك بمعرفة تأثير التلوث والتغيرات المناخية على النباتات والحيوانات؟","Dans quelle mesure souhaitez-vous connaître les effets de la pollution et des changements climatiques sur les plantes et les animaux ?",["مهتم وأبحث عن معلومات حول الموضوع.","مهتم لكن لا أبحث كثيراً.","اهتمامي محدود.","لا أهتم أو لا أعرف الكثير عن الموضوع."],["Je suis intéressé(e) et je recherche des informations sur le sujet.","Je suis intéressé(e), mais je fais peu de recherches.","Mon intérêt est limité.","Je ne m’y intéresse pas ou j’en sais peu."]]
 ]}
 ];
-let lang="ar", answers=JSON.parse(localStorage.getItem("empreinte_tunisie_answers")||"{}");
+
+/* ---- Pilot behaviour index (NOT a footprint, NOT gha) ----
+   Score per option, 0-100, in the same order as the options above.
+   null = option excluded (not applicable / unknown / descriptive only).
+   Scores are an ordinal judgement of "less → more protective practice";
+   they carry no physical units and no conversion factor. See methodology page. */
+const SC=[
+[[0,100,50],[100,0,0,null],[100,50,0,null],[100,50,0],[100,50,0],[100,0,100,null],[100,50,0]],
+[[100,50,0],[100,50,0],[100,50,0],[100,50,0],[100,50,0,null],[null,null,null,null,null],[100,50,0]],
+[[100,0,50,0],[100,50,0],[100,100,0,null],[100,50,0],[100,50,0,null],[100,50,0,null],[100,100,0,null]],
+[[100,0,50,100,null],[100,100,0,null],[100,50,0,null],[100,50,0,null],[100,50,0],[100,50,0,null],[100,50,0]],
+[[100,50,0,null],[100,50,0,null,null],[100,67,33,0],[100,100,67,0],[100,67,0,null],[100,33,67,0]],
+[[100,67,33,null],[100,67,33,null],[100,100,0,null],[100,67,33,0],[100,67,33,null],[100,67,33,0]]
+];
+/* knowledge / interest questions: reported separately from behaviour */
+const KNOW=new Set(["0-6","1-6","3-6","4-5","5-3","5-5"]);
+ const T={
+introTitle:{ar:"استبيان البصمة البيئية والسلوك البيئي",fr:"Questionnaire sur l’empreinte et les comportements environnementaux"},
+introText:{ar:"يساعد هذا الاستبيان على فهم العادات اليومية والوعي البيئي في ستة مجالات. لا توجد إجابات صحيحة أو خاطئة؛ اختر ما يعبّر عن واقعك.",fr:"Ce questionnaire aide à comprendre les habitudes quotidiennes et la sensibilisation à l’environnement dans six domaines. Il n’y a pas de bonne ou de mauvaise réponse : choisissez celle qui correspond à votre réalité."},
+notice:{ar:"هذه نسخة تجريبية أولية مخصّصة لجمع الإجابات والتوعية. لا تمثّل قياساً علمياً نهائياً للبصمة البيئية، ولا تدّعي اعتماداً رسمياً من أي جهة.",fr:"Cette version pilote sert à recueillir des réponses et à sensibiliser. Elle ne constitue pas une mesure scientifique définitive de l’empreinte écologique et ne prétend pas être officiellement approuvée par une institution."},
+bAll:{ar:"عرض الاستبيان كاملاً",fr:"Afficher tout le questionnaire"},
+bStep:{ar:"العودة للأسئلة المتتابعة",fr:"Retour aux questions pas à pas"},
+bRes:{ar:"عرض ملخّص الإجابات",fr:"Voir le résumé"},
+bPrint:{ar:"طباعة / حفظ PDF",fr:"Imprimer / enregistrer en PDF"},
+bExport:{ar:"تنزيل الإجابات",fr:"Télécharger les réponses"},
+bReset:{ar:"مسح الإجابات",fr:"Effacer les réponses"},
+bMeth:{ar:"المنهجية العلمية والمصادر",fr:"Méthodologie scientifique et sources"},
+prev:{ar:"السابق",fr:"Précédent"},next:{ar:"التالي",fr:"Suivant"},
+final:{ar:"عرض النتيجة",fr:"Voir le bilan"},
+back:{ar:"مراجعة الإجابات",fr:"Revoir les réponses"},
+themeLabel:{ar:"تبديل الوضع الليلي",fr:"Basculer le mode sombre"},
+rTitle:{ar:"ملخص مشاركتك البيئية",fr:"Votre bilan de participation"},
+rIdxTitle:{ar:"مؤشر السلوك البيئي (تجريبي)",fr:"Indice de comportement environnemental (pilote)"},
+rKnowTitle:{ar:"مؤشر المعرفة والاهتمام (منفصل عن السلوك)",fr:"Indice de connaissance et d’intérêt (distinct du comportement)"},
+rIdxNote:{ar:"المؤشر أعلاه وصفي وتوعوي: يحوّل كل خيار إلى درجة من 0 إلى 100 حسب مدى حمايته للبيئة، ويستبعد الإجابات غير المنطبقة أو «لا أعرف». ليس له وحدة قياس ولا يمكن مقارنته بأي بصمة بيئية.",fr:"Cet indice est descriptif et pédagogique : chaque choix reçoit une note de 0 à 100 selon son caractère protecteur de l’environnement ; les réponses « sans objet » ou « je ne sais pas » sont exclues. Il n’a pas d’unité et ne peut être comparé à aucune empreinte écologique."},
+rFpTitle:{ar:"البصمة البيئية الفعلية (غير محسوبة)",fr:"Empreinte écologique réelle (non calculée)"},
+rFpNote:{ar:"لا تُحوَّل إجابات هذا الاستبيان إلى هكتارات عالمية (gha) لأن الإجابات النوعية لا تتضمن كميات قابلة للقياس (كيلوواط ساعة، كيلومترات، كيلوغرامات...) ولا تتوفر معاملات موثقة لذلك. للاطلاع على الأرقام المرجعية المنشورة لتونس وعلى البيانات اللازمة لحساب بصمة فردية موثوقة، افتح صفحة المنهجية.",fr:"Les réponses de ce questionnaire ne sont pas converties en hectares globaux (gha) : des réponses qualitatives ne contiennent pas de quantités mesurables (kWh, kilomètres, kilogrammes…) et aucun coefficient documenté n’est disponible. Pour les chiffres de référence publiés pour la Tunisie et les données nécessaires à un calcul individuel fiable, ouvrez la page méthodologie."}
+};
+
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const $=id=>document.getElementById(id);
-function save(){localStorage.setItem("empreinte_tunisie_answers",JSON.stringify(answers));updateProgress()}
-function total(){return axes.reduce((n,a)=>n+a.qs.length,0)}
-function updateProgress(){let n=Object.keys(answers).length;$("bar").style.width=(n/total()*100)+"%";$("progressText").textContent=lang==="ar"?`${n} من ${total()} إجابة`:`${n} réponse(s) sur ${total()}`}
-function render(){
- document.documentElement.lang=lang;$("questionnaire").innerHTML="";
- $("introTitle").textContent=lang==="ar"?"استبيان البصمة البيئية والسلوك البيئي":"Questionnaire sur l’empreinte et les comportements environnementaux";
- $("introText").textContent=lang==="ar"?"يساعد هذا الاستبيان على فهم العادات اليومية والوعي البيئي في ستة مجالات. لا توجد إجابات صحيحة أو خاطئة؛ اختر ما يعبّر عن واقعك.":"Ce questionnaire aide à comprendre les habitudes quotidiennes et la sensibilisation à l’environnement dans six domaines. Il n’y a pas de bonne ou de mauvaise réponse : choisissez celle qui correspond à votre réalité.";
- $("notice").textContent=lang==="ar"?"هذه نسخة تجريبية أولية مخصّصة لجمع الإجابات والتوعية. لا تمثّل قياساً علمياً نهائياً للبصمة البيئية، ولا تدّعي اعتماداً رسمياً من أي جهة.":"Cette version pilote sert à recueillir des réponses et à sensibiliser. Elle ne constitue pas une mesure scientifique définitive de l’empreinte écologique et ne prétend pas être officiellement approuvée par une institution.";
+const txt=(ar,fr)=>lang==="ar"?ar:fr;
+const t=k=>T[k][lang];
+const total=axes.reduce((n,a)=>n+a.qs.length,0);
+const flat=[];axes.forEach((a,ai)=>a.qs.forEach((q,qi)=>flat.push({a,ai,qi,q,key:ai+"-"+qi})));
+
+let lang=store.get("empreinte_lang")==="fr"?"fr":"ar";
+let answers={};
+try{
+ const raw=JSON.parse(store.get("empreinte_tunisie_answers")||"{}")||{};
+ flat.forEach(x=>{const v=raw[x.key];if(Number.isInteger(v)&&v>=0&&v<x.q[2].length)answers[x.key]=v});
+}catch(e){answers={}}
+let view="step";
+let pos=flat.findIndex(x=>answers[x.key]===undefined);if(pos<0)pos=0;
+
+function save(){store.set("empreinte_tunisie_answers",JSON.stringify(answers));updateProgress()}
+function updateProgress(){
+ const n=Object.keys(answers).length;
+ $("bar").style.width=(n/total*100)+"%";
+ $("progressText").textContent=txt(`${n} من ${total} إجابة`,`${n} réponse(s) sur ${total}`);
+}
+
+/* ---------- static texts ---------- */
+function applyStatic(){
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="ar"?"rtl":"ltr";
  $("lang").textContent=lang==="ar"?"FR":"عربي";
- let index=0;
+ $("introTitle").textContent=t("introTitle");$("introText").textContent=t("introText");$("notice").textContent=t("notice");
+ $("btnAll").textContent=view==="full"?t("bStep"):t("bAll");
+ $("btnRes").textContent=t("bRes");$("btnPrint").textContent=t("bPrint");$("btnExport").textContent=t("bExport");
+ $("btnReset").textContent=t("bReset");$("btnMeth").textContent=t("bMeth");$("rMeth").textContent=t("bMeth");
+ $("stepBack").textContent=t("back");$("stepPrint").textContent=t("bPrint");$("stepExport").textContent=t("bExport");
+ $("themeToggle").setAttribute("aria-label",t("themeLabel"));
+ ["rTitle","rIdxTitle","rKnowTitle","rIdxNote","rFpTitle","rFpNote"].forEach(k=>$(k).textContent=t(k));
+ updateProgress();
+}
+
+/* ---------- full questionnaire (print / overview) ---------- */
+function renderFull(){
+ const root=$("questionnaire");root.innerHTML="";let index=0;
  axes.forEach((axis,ai)=>{
-  let sec=document.createElement("section");sec.className="axis";
-  let h=document.createElement("div");h.className="axis-head";
-  let title=document.createElement("h2");title.textContent=lang==="ar"?axis.ar:axis.fr;
-  let count=document.createElement("span");count.className="small";count.textContent=axis.qs.length+" "+(lang==="ar"?"أسئلة":"questions");
+  const sec=document.createElement("section");sec.className="axis";
+  const h=document.createElement("div");h.className="axis-head";
+  const title=document.createElement("h2");title.textContent=txt(axis.ar,axis.fr);
+  const count=document.createElement("span");count.className="small";count.textContent=axis.qs.length+" "+txt("أسئلة","questions");
   h.append(title,count);sec.append(h);
   axis.qs.forEach((q,qi)=>{
-   index++;let key=ai+"-"+qi,card=document.createElement("article");card.className="question";
-   let top=document.createElement("div");top.className="qtop";
-   let num=document.createElement("span");num.className="num";num.textContent=index;
-   let title=document.createElement("div");title.className="qtitle";title.textContent=lang==="ar"?q[0]:q[1];
-   let fr=document.createElement("span");fr.className="fr";fr.textContent=lang==="ar"?q[1]:q[0];
-   title.append(fr);top.append(num,title);card.append(top);
-   let opts=document.createElement("div");opts.className="options";
-   let labels=lang==="ar"?q[2]:q[3];
+   index++;const key=ai+"-"+qi,card=document.createElement("article");card.className="question";
+   const top=document.createElement("div");top.className="qtop";
+   const num=document.createElement("span");num.className="num";num.textContent=index;
+   const qt=document.createElement("div");qt.className="qtitle";qt.textContent=txt(q[0],q[1]);
+   const fr=document.createElement("span");fr.className="fr";fr.textContent=txt(q[1],q[0]);
+   qt.append(fr);top.append(num,qt);card.append(top);
+   const opts=document.createElement("div");opts.className="options";
+   const labels=lang==="ar"?q[2]:q[3],other=lang==="ar"?q[3]:q[2];
    labels.forEach((label,oi)=>{
-    let lab=document.createElement("label");lab.className="opt";
-    let radio=document.createElement("input");radio.type="radio";radio.name="q"+key;radio.value=oi;radio.checked=String(answers[key])===String(oi);
+    const lab=document.createElement("label");lab.className="opt";
+    const radio=document.createElement("input");radio.type="radio";radio.name="q"+key;radio.value=oi;radio.checked=answers[key]===oi;
     radio.addEventListener("change",()=>{answers[key]=oi;save()});
-    let span=document.createElement("span");span.textContent=label;
-    let sub=document.createElement("span");sub.className="fr";sub.textContent=lang==="ar"?q[3][oi]:q[2][oi];span.append(sub);
+    const span=document.createElement("span");span.textContent=label;
+    const sub=document.createElement("span");sub.className="fr";sub.textContent=other[oi]||"";span.append(sub);
     lab.append(radio,span);opts.append(lab);
    });
    card.append(opts);sec.append(card);
   });
-  $("questionnaire").append(sec);
+  root.append(sec);
  });
- updateProgress();
 }
-function toggleLang(){lang=lang==="ar"?"fr":"ar";render()}
-function showAll(){$("questionnaire").scrollIntoView({behavior:"smooth"})}
-function showResults(){
- let n=Object.keys(answers).length,body=$("resultBody");body.innerHTML="";
- let p=document.createElement("p");p.textContent=lang==="ar"?`أجبت عن ${n} من ${total()} سؤالاً.`:`Vous avez répondu à ${n} question(s) sur ${total()}.`;body.append(p);
- axes.forEach((a,ai)=>{let count=a.qs.filter((q,qi)=>answers[ai+"-"+qi]!==undefined).length;let line=document.createElement("p");line.textContent=(lang==="ar"?a.ar:a.fr)+" — "+count+"/"+a.qs.length;body.append(line)});
- let note=document.createElement("p");note.className="notice";note.textContent=lang==="ar"?"هذا الملخص يصف مدى إكمال الاستبيان فقط. لا نحسب علامة بيئية أو نصنّف الأشخاص لأن الإجابات وحدها لا تكفي لقياس البصمة البيئية الفعلية.":"Ce résumé indique uniquement le niveau de complétion. Aucun score écologique ni classement des personnes n’est calculé, car les réponses seules ne suffisent pas à mesurer l’empreinte réelle.";body.append(note);
- $("results").classList.remove("hidden");$("results").scrollIntoView({behavior:"smooth"});
+
+/* ---------- step-by-step mode ---------- */
+function draw(){
+ const x=flat[pos],q=x.q;
+ $("stepAxis").textContent=txt(x.a.ar,x.a.fr);
+ $("stepCount").textContent=txt(`السؤال ${pos+1} من ${total}`,`Question ${pos+1} sur ${total}`);
+ $("stepBar").style.width=((pos+1)/total*100)+"%";
+ $("stepQuestion").textContent=txt(q[0],q[1]);
+ $("stepFrench").textContent=txt(q[1],q[0]);
+ $("stepOptions").innerHTML="";
+ const labels=lang==="ar"?q[2]:q[3],other=lang==="ar"?q[3]:q[2];
+ labels.forEach((label,i)=>{
+  const lab=document.createElement("label");
+  lab.className="step-option"+(answers[x.key]===i?" selected":"");
+  const radio=document.createElement("input");
+  radio.type="radio";radio.name="currentAnswer";radio.checked=answers[x.key]===i;
+  radio.onchange=()=>{answers[x.key]=i;save();draw()};
+  const span=document.createElement("span");span.textContent=label;
+  const sub=document.createElement("small");sub.className="fr";sub.textContent=other[i]||"";
+  span.append(sub);lab.append(radio,span);$("stepOptions").append(lab);
+ });
+  $("stepPrev").disabled=pos===0;
+ $("stepPrev").textContent=t("prev");
+ $("stepNext").textContent=pos===total-1?t("final"):t("next");
+ $("stepNext").disabled=answers[x.key]===undefined;
 }
-function hideResults(){$("results").classList.add("hidden")}
+$("stepNext").onclick=()=>{
+ if(answers[flat[pos].key]===undefined)return;
+ if(pos<total-1){pos++;draw();$("stepper").scrollIntoView({behavior:"smooth",block:"start"})}
+ else setView("result");
+};
+$("stepPrev").onclick=()=>{if(pos>0){pos--;draw()}};
+
+/* ---------- behaviour index ---------- */
+function calc(){
+ const res=axes.map((a,ai)=>{
+  let bs=0,bn=0,ks=0,kn=0,answered=0;
+  a.qs.forEach((q,qi)=>{
+   const k=ai+"-"+qi,v=answers[k];if(v===undefined)return;answered++;
+   const sc=SC[ai][qi][v];if(sc===null||sc===undefined)return;
+   if(KNOW.has(k)){ks+=sc;kn++}else{bs+=sc;bn++}
+  });
+  return {answered,total:a.qs.length,b:bn?bs/bn:null,k:kn?ks/kn:null};
+ });
+ const avg=arr=>{const v=arr.filter(x=>x!==null);return v.length?v.reduce((s,y)=>s+y,0)/v.length:null};
+ return {res,b:avg(res.map(r=>r.b)),k:avg(res.map(r=>r.k))};
+}
+const pct=v=>v===null?"—":Math.round(v)+"%";
+
+function drawResult(){
+ const done=Object.keys(answers).length,c=calc();
+ let intro=txt(`أكملت ${done} من ${total} سؤالاً. فيما يلي مؤشر السلوك البيئي التجريبي حسب المحاور الستة.`,`Vous avez répondu à ${done} questions sur ${total}. Voici l’indice pilote de comportement par domaine.`);
+ if(done<total)intro+=" "+txt("النتيجة جزئية لأن الاستبيان غير مكتمل.","Le résultat est partiel car le questionnaire n’est pas terminé.");
+ $("rIntro").textContent=intro;
+ $("rOverall").textContent=pct(c.b);
+ $("rOverallNote").textContent=txt("المتوسط العام لمؤشرات المحاور (وزن متساوٍ لكل محور)","Moyenne générale des domaines (poids égal pour chaque domaine)");
+ const box=$("stepResultAxes");box.innerHTML="";
+ axes.forEach((a,ai)=>{
+  const r=c.res[ai],div=document.createElement("div");div.className="axis-result";
+  const label=document.createElement("strong");
+  label.textContent=txt(a.ar,a.fr)+" — "+txt("السلوك: ","Comportement : ")+pct(r.b);
+  const sm=document.createElement("div");sm.className="small";
+  sm.textContent=txt(`أجبت عن ${r.answered}/${r.total} سؤالاً`,`${r.answered}/${r.total} question(s) répondue(s)`);
+  const track=document.createElement("div");track.className="axis-track";
+  const fill=document.createElement("span");fill.style.width=(r.b===null?0:r.b)+"%";track.append(fill);
+  div.append(label,sm,track);box.append(div);
+ });
+ $("rKnow").textContent=pct(c.k);
+ $("rKnowBar").style.width=(c.k===null?0:c.k)+"%";
+}
+
+/* ---------- views ---------- */
+function setView(v){
+ view=v;
+ $("stepper").hidden=v!=="step";
+ $("stepResult").hidden=v!=="result";
+ document.body.classList.toggle("full",v==="full");
+ $("btnAll").textContent=v==="full"?t("bStep"):t("bAll");
+ if(v==="step")draw();
+ if(v==="full")renderFull();
+ if(v==="result")drawResult();
+ const target=v==="full"?$("questionnaire"):v==="result"?$("stepResult"):$("stepper");
+ target.scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("btnAll").onclick=()=>setView(view==="full"?"step":"full");
+$("btnRes").onclick=()=>setView("result");
+$("stepBack").onclick=()=>{const p=flat.findIndex(x=>answers[x.key]===undefined);pos=p<0?total-1:p;setView("step")};
+$("btnPrint").onclick=$("stepPrint").onclick=()=>window.print();
+
+/* ---------- export / reset ---------- */
 function exportAnswers(){
- let out=["BASMA TUNISIE / EMPREINTE TUNISIE",""];
- axes.forEach((a,ai)=>{out.push(a.ar+" / "+a.fr);a.qs.forEach((q,qi)=>{let k=ai+"-"+qi,v=answers[k];out.push((q[0])+" | "+(v===undefined?"Sans réponse":q[2][v]));});out.push("")});
- let blob=new Blob(["\ufeff"+out.join("\n")],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="empreinte-tunisie-reponses.txt";a.click();URL.revokeObjectURL(url)
+ const c=calc(),out=["BASMA TUNISIE / EMPREINTE TUNISIE",""];
+ axes.forEach((a,ai)=>{out.push(a.ar+" / "+a.fr);a.qs.forEach((q,qi)=>{const k=ai+"-"+qi,v=answers[k];out.push(q[0]+" | "+(v===undefined?"Sans réponse":q[2][v]))});out.push("")});
+ out.push("--- Indice pilote de comportement (non scientifique, sans lien avec les gha) ---");
+ out.push("Global : "+pct(c.b)+" | Connaissance/intérêt : "+pct(c.k));
+ axes.forEach((a,ai)=>out.push(a.fr+" : "+pct(c.res[ai].b)));
+ out.push("","Empreinte écologique réelle : non calculée (voir methodology.html)");
+ const blob=new Blob(["\ufeff"+out.join("\n")],{type:"text/plain;charset=utf-8"}),url=URL.createObjectURL(blob),el=document.createElement("a");
+ el.href=url;el.download="empreinte-tunisie-reponses.txt";document.body.appendChild(el);el.click();el.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-function resetAnswers(){if(confirm(lang==="ar"?"هل تريد مسح جميع الإجابات المحفوظة على هذا الجهاز؟":"Effacer toutes les réponses enregistrées sur cet appareil ?")){answers={};save();render();hideResults()}}
-render();
-</script>
- <style>
-:root{--bg:#f4f5ef;--paper:#fff;--ink:#172b24;--muted:#69766f;--line:#dce3dc;--accent:#176447;--soft:#eaf2ec;--gold:#c6a45a}
-body{background:var(--bg);color:var(--ink);transition:background .25s,color .25s}
-body.dark{--bg:#101a16;--paper:#192720;--ink:#edf4ee;--muted:#a9b8ae;--line:#34483d;--accent:#83c5a1;--soft:#24382d;--gold:#d9bb73}
-body.dark header{background:#13251d}
-body.dark .panel,body.dark .question,body.dark .axis,body.dark .result{background:var(--paper);border-color:var(--line);box-shadow:none}
-body.dark .opt{background:#1d2d25;border-color:var(--line);color:var(--ink)}
-body.dark .opt:has(input:checked){background:#294435;border-color:var(--accent)}
-body.dark .notice{background:#3a3321;color:#f0dfad;border-color:#65552e}
-#questionnaire{display:none!important}
-#stepper{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,32px);margin:18px 0;min-height:340px;box-shadow:0 12px 35px #13251d0c}
-.step-meta{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--muted);font-size:13px}
-.step-kicker{color:var(--accent);font-weight:800;letter-spacing:.04em}
-.step-question{font-size:clamp(21px,4vw,30px);line-height:1.55;margin:26px 0 7px;font-weight:800}
-.step-fr{direction:ltr;text-align:left;color:var(--muted);font-size:15px;line-height:1.6}
-.step-options{display:grid;gap:10px;margin:25px 0}
-.step-option{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:14px 15px;cursor:pointer;background:var(--paper);transition:.18s}
-.step-option:hover{border-color:var(--accent);transform:translateY(-1px)}
-.step-option.selected{background:var(--soft);border:2px solid var(--accent);padding:13px 14px}
-.step-option input{accent-color:var(--accent);width:18px;height:18px;margin:4px 0 0;flex:0 0 auto}
-.step-nav{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:22px}
-.step-nav button{min-width:112px}
-.step-nav .quiet{background:var(--soft);color:var(--accent);border:1px solid var(--line)}
-.step-dots{height:5px;background:var(--line);border-radius:9px;overflow:hidden;margin:14px 0}
-.step-dots span{display:block;height:100%;background:var(--accent);transition:width .25s}
-#themeToggle{position:fixed;z-index:5;bottom:18px;left:16px;border-radius:50%;width:48px;height:48px;padding:0;box-shadow:0 5px 20px #0002;font-size:19px}
-#stepResult{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;margin:16px 0}
-.axis-result{padding:12px 0;border-bottom:1px solid var(--line)}
-.axis-result:last-child{border:0}
-.axis-track{height:7px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:7px}
-.axis-track span{display:block;height:100%;background:var(--accent)}
-@media(min-width:700px){#stepper{padding:38px 44px}.step-options{grid-template-columns:1fr 1fr}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-@media print{#stepper,#themeToggle{display:none!important}#questionnaire{display:block!important}}
-</style>
-<button id="themeToggle" type="button" aria-label="تبديل الوضع الليلي">☾</button>
-<section id="stepper" aria-live="polite">
- <div class="step-meta"><span class="step-kicker" id="stepAxis"></span><span id="stepCount"></span></div>
- <div class="step-dots"><span id="stepBar"></span></div>
- <div class="step-question" id="stepQuestion"></div>
- <div class="step-fr" id="stepFrench"></div>
- <div class="step-options" id="stepOptions"></div>
- <div class="step-nav">
-  <button class="quiet" id="stepPrev" type="button">السابق</button>
-  <button id="stepNext" type="button">التالي</button>
- </div>
-</section>
-<section id="stepResult" hidden>
- <h2 id="stepResultTitle">ملخص إجاباتك</h2>
- <p id="stepResultIntro"></p>
- <div id="stepResultAxes"></div>
- <p class="notice" id="stepResultNote">هذا الاستبيان يجمع مؤشرات سلوكية وتوعوية. لا تتوفر حالياً معاملات موثقة تسمح بتحويل هذه الإجابات إلى هكتارات عالمية أو إلى نتيجة مطابقة للحاسبة الكندية؛ لذلك لا نعرض رقماً مضللاً.</p>
- <div class="actions"><button id="stepBack" type="button">مراجعة الإجابات</button><button class="secondary" id="stepPrint" type="button">طباعة / PDF</button><button class="secondary" id="stepExport" type="button">تنزيل الإجابات</button></div>
-</section>
-<script>
-(()=>{
- const $=id=>document.getElementById(id);
- const flat=[];
- axes.forEach((a,ai)=>a.qs.forEach((q,qi)=>flat.push({a,ai,qi,q,key:ai+"-"+qi})));
- let pos=flat.findIndex(x=>answers[x.key]===undefined);
- if(pos<0)pos=0;
- const total=flat.length;
- const dark=localStorage.getItem("empreinte_theme")==="dark";
+$("btnExport").onclick=$("stepExport").onclick=exportAnswers;
+$("btnReset").onclick=()=>{
+ if(confirm(txt("هل تريد مسح جميع الإجابات المحفوظة على هذا الجهاز؟","Effacer toutes les réponses enregistrées sur cet appareil ?"))){
+  answers={};save();pos=0;setView("step");
+ }
+};
+
+/* ---------- language & theme ---------- */
+$("lang").onclick=()=>{
+ lang=lang==="ar"?"fr":"ar";store.set("empreinte_lang",lang);
+ applyStatic();renderFull();
+ if(view==="step")draw();
+ if(view==="result")drawResult();
+};
+function setTheme(dark){
  document.body.classList.toggle("dark",dark);
  $("themeToggle").textContent=dark?"☀":"☾";
- $("themeToggle").onclick=()=>{
-  document.body.classList.toggle("dark");
-  const v=document.body.classList.contains("dark");
-  localStorage.setItem("empreinte_theme",v?"dark":"light");
-  $("themeToggle").textContent=v?"☀":"☾";
- };
- const txt=(ar,fr)=>lang==="ar"?ar:fr;
- function draw(){
-  const x=flat[pos],q=x.q,done=Object.keys(answers).length;
-  $("stepAxis").textContent=lang==="ar"?x.a.ar:x.a.fr;
-  $("stepCount").textContent=txt(`السؤال ${pos+1} من ${total}`,`Question ${pos+1} sur ${total}`);
-  $("stepBar").style.width=((pos+1)/total*100)+"%";
-  $("stepQuestion").textContent=txt(q[0],q[1]);
-  $("stepFrench").textContent=txt(q[1],q[0]);
-  $("stepOptions").innerHTML="";
-  const labels=lang==="ar"?q[2]:q[3],other=lang==="ar"?q[3]:q[2];
-  labels.forEach((label,i)=>{
-   const lab=document.createElement("label");
-   lab.className="step-option"+(String(answers[x.key])===String(i)?" selected":"");
-   const radio=document.createElement("input");
-   radio.type="radio";radio.name="currentAnswer";radio.checked=String(answers[x.key])===String(i);
-   radio.onchange=()=>{answers[x.key]=i;localStorage.setItem("empreinte_tunisie_answers",JSON.stringify(answers));draw()};
-   const span=document.createElement("span");span.textContent=label;
-   const sub=document.createElement("small");sub.className="fr";sub.textContent=other[i]||"";
-   span.append(sub);lab.append(radio,span);$("stepOptions").append(lab);
-  });
-  $("stepPrev").disabled=pos===0;
-  $("stepPrev").textContent=txt("السابق","Précédent");
-  $("stepNext").textContent=pos===total-1?txt("عرض النتيجة","Voir le bilan"):txt("التالي","Suivant");
-  $("stepNext").disabled=answers[x.key]===undefined;
-  $("stepNext").onclick=()=>{
-   if(answers[x.key]===undefined)return;
-   if(pos<total-1){pos++;draw();window.scrollTo({top:$("stepper").offsetTop-12,behavior:"smooth"})}
-   else showResult();
-  };
-  $("stepPrev").onclick=()=>{if(pos>0){pos--;draw()}};
-  $("stepper").hidden=false;$("stepResult").hidden=true;
- }
- function showResult(){
-  const done=Object.keys(answers).length;
-  $("stepResultIntro").textContent=txt(`أكملت ${done} من ${total} سؤالاً. فيما يلي توزيع الإجابات حسب المحاور الستة.`,`Vous avez répondu à ${done} questions sur ${total}. Voici la répartition par domaine.`);
-  $("stepResultAxes").innerHTML="";
-  axes.forEach((a,ai)=>{
-   const count=a.qs.filter((q,qi)=>answers[ai+"-"+qi]!==undefined).length;
-   const div=document.createElement("div");div.className="axis-result";
-   const label=document.createElement("strong");label.textContent=(lang==="ar"?a.ar:a.fr)+" — "+count+"/"+a.qs.length;
-   const track=document.createElement("div");track.className="axis-track";
-   const fill=document.createElement("span");fill.style.width=(count/a.qs.length*100)+"%";track.append(fill);
-   div.append(label,track);$("stepResultAxes").append(div);
-  });
-  $("stepper").hidden=true;$("stepResult").hidden=false;
-  $("stepResultTitle").textContent=txt("ملخص مشاركتك البيئية","Votre bilan de participation");
-  $("stepResultNote").textContent=txt("هذا الاستبيان يجمع مؤشرات سلوكية وتوعوية. لا تتوفر حالياً معاملات موثقة تسمح بتحويل هذه الإجابات إلى هكتارات عالمية أو إلى نتيجة مطابقة للحاسبة الكندية؛ لذلك لا نعرض رقماً مضللاً.","Ce questionnaire recueille des indicateurs de comportement et de sensibilisation. En l’absence de coefficients documentés, ces réponses ne peuvent pas être converties en hectares globaux ni en un score identique au calculateur canadien.");
-  window.scrollTo({top:$("stepResult").offsetTop-12,behavior:"smooth"});
- }
- $("stepBack").onclick=()=>{pos=flat.findIndex(x=>answers[x.key]===undefined);if(pos<0)pos=total-1;draw()};
- $("stepPrint").onclick=()=>window.print();
- $("stepExport").onclick=()=>exportAnswers();
- $("lang").addEventListener("click",()=>setTimeout(draw,0));
- draw();
-})();
+ const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=dark?"#13251d":"#0b5d45";
+}
+setTheme(store.get("empreinte_theme")==="dark");
+$("themeToggle").onclick=()=>{
+ const v=!document.body.classList.contains("dark");
+ store.set("empreinte_theme",v?"dark":"light");setTheme(v);
+};
+
+/* ---------- start ---------- */
+applyStatic();renderFull();draw();
 </script>
-</body></html>
+</body>
+</html>
